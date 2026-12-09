@@ -7,7 +7,7 @@ SRC="../radii-office deployment"
 rm -rf public && mkdir -p public/assets public/fonts
 rsync -a --exclude 'index.html' --exclude '.DS_Store' "$SRC/pally/" public/
 cp "$SRC/pally/index.html" public/app.html
-for f in ui-motion.css ui-motion.js custom-fonts.js vadivam-all.js keydown-text.js Keydown.js; do [ -f "$SRC/$f" ] && cp "$SRC/$f" public/; done
+for f in custom-fonts.js vadivam-all.js keydown-text.js Keydown.js; do [ -f "$SRC/$f" ] && cp "$SRC/$f" public/; done
 cp "$SRC"/fonts/Kubasta.ttf "$SRC"/fonts/Monogram.ttf "$SRC"/fonts/OpenDyslexic-Regular.otf "$SRC"/fonts/Iosevka-Term-Medium-01.ttf public/fonts/ 2>/dev/null || true
 cp "$SRC"/flowbin/brand/assets/bun-*.svg "$SRC"/flowbin/brand/assets/bun-*.png public/assets/
 cp landing/index.html public/index.html
