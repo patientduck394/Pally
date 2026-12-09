@@ -1,0 +1,39 @@
+/* Pally Cloud (Unlicense / CC0): live shared designs. A design lives in one Durable Object. Whoever has its link can open it; the "edit" link
+   changes it, the "view" link only watches. Links hold 128 bits of random secret, uploads are size limited and every change request must come from a
+   Radii Office address. Nothing is tied to an account. */
+export { Room } from './room.js';
+
+const ORIGINS = new Set(['https://pally.radii-office.com', 'https://radii-office.com', 'https://www.radii-office.com', 'https://radii-office.pages.dev']);
+const MAX_BODY = 9000000;
+const rand = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => b.toString(16).padStart(2, '0')).join('');
+const okOrigin = (o, env) => !!o && (ORIGINS.has(o) || (env && env.DEV && /^http:\/\/(localhost(:\d+)?|pally\.radii-office\.com)$/.test(o)));
+const cors = (req, env) => { const o = req.headers.get('origin'); return okOrigin(o, env) ? { 'access-control-allow-origin': o, 'access-control-allow-headers': 'content-type, x-requested-with', 'access-control-allow-methods': 'POST, OPTIONS', vary: 'origin' } : {}; };
+const json = (o, status, req, env) => new Response(JSON.stringify(o), { status: status || 200, headers: Object.assign({ 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }, req ? cors(req, env) : {}) });
+const limits = new Map();
+function limited(ip, max) { const t = Date.now(), r = limits.get(ip); if (!r || r.reset < t) { limits.set(ip, { n: 1, reset: t + 3600000 }); return false; } r.n++; if (limits.size > 5000) limits.clear(); return r.n > max; }
+
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    if (url.pathname === '/api/new') {
+      if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req, env) });
+      if (req.method !== 'POST') return json({ error: 'Use POST.' }, 405, req, env);
+      const o = req.headers.get('origin'); if (!okOrigin(o, env) || req.headers.get('x-requested-with') !== 'pally') return json({ error: 'Not from Pally.' }, 403, req, env);
+      if (limited(req.headers.get('cf-connecting-ip') || 'local', 30)) return json({ error: 'That is a lot of new designs. Try again in an hour!' }, 429, req, env);
+      const text = await req.text(); if (text.length > MAX_BODY) return json({ error: 'That design is too big to share (the limit is 9 MB). Try smaller pictures!' }, 413, req, env);
+      let body; try { body = JSON.parse(text); } catch (e) { return json({ error: 'That was not a design.' }, 400, req, env); }
+      if (!body || !body.doc || !Array.isArray(body.doc.pages) || !body.doc.pages.length) return json({ error: 'That was not a design.' }, 400, req, env);
+      const id = rand(8), edit = rand(16), view = rand(16);
+      const res = await env.ROOM.get(env.ROOM.idFromName(id)).fetch('https://room/init', { method: 'POST', body: JSON.stringify({ doc: body.doc, IMG: body.IMG || {}, edit, view }) });
+      if (!res.ok) return json({ error: await res.text() }, res.status, req, env);
+      return json({ id, edit, view }, 200, req, env);
+    }
+    const m = /^\/live\/([a-f0-9]{16})$/.exec(url.pathname);
+    if (m) {
+      if (req.headers.get('upgrade') !== 'websocket') return new Response('Expected a WebSocket', { status: 426 });
+      const o = req.headers.get('origin'); if (!okOrigin(o, env)) return new Response('Not from Pally', { status: 403 });
+      return env.ROOM.get(env.ROOM.idFromName(m[1])).fetch(req);
+    }
+    return env.ASSETS.fetch(req);
+  }
+};

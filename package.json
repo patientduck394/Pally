@@ -1,0 +1,11 @@
+{
+  "name": "pally-cloud",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pally Cloud: live shared designs for Pally, a Cloudflare Worker with one Durable Object per design that also serves the landing page and the app.",
+  "license": "Unlicense",
+  "scripts": {
+    "sync": "bash sync.sh",
+    "deploy": "bash sync.sh && ../beta/node_modules/.bin/wrangler deploy"
+  }
+}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Pally: Design Together, Free in Your Browser | Radii Office</title>
+<meta name="description" content="Pally is a free design studio that runs in your browser. Share a link and design together live, draw with the Pen tool and its snaps, use auto layout, components, blend modes and more. Free software, no account needed.">
+<link rel="canonical" href="https://pally.radii-office.com/">
+<meta property="og:site_name" content="Radii Office"><meta property="og:type" content="website"><meta property="og:title" content="Pally: Design Together, Free in Your Browser"><meta property="og:description" content="A free design studio you can share by link. Live cursors, a Pen tool with snaps, auto layout, components and more.">
+<meta property="og:url" content="https://pally.radii-office.com/"><meta property="og:image" content="https://pally.radii-office.com/assets/bun-orange.png"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-96.png" type="image/png" sizes="96x96"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Pally","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://pally.radii-office.com/","license":"https://creativecommons.org/publicdomain/zero/1.0/"}</script>
+<style>
+:root{--bg:#050505;--g1:#0b0b0c;--g2:#111113;--g3:#18181b;--line:#26262b;--ink:#ececee;--dim:#9a9aa2;--acc:#ff8a1f;--acc2:#ffb36b;--deep:#b85a00;--r:14px;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,"SF Pro Text",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%}.wrap{width:min(1160px,100% - 40px);margin:0 auto}
+header.top{position:sticky;top:0;z-index:20;background:rgba(5,5,5,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:22px;height:64px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.01em}.brand img{width:34px;height:34px;border-radius:9px}
+nav{display:flex;gap:4px;margin-left:12px}nav a{padding:8px 12px;border-radius:8px;color:var(--dim);text-decoration:none;font-size:14.5px;font-weight:500;transition:color .15s,background .15s}nav a:hover{color:#fff;background:var(--g3)}.sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;border:1px solid var(--line);background:var(--g3);color:#fff;font:600 15px Inter,sans-serif;text-decoration:none;transition:transform .2s var(--spring),background .15s,border-color .15s,box-shadow .2s}.btn:hover{transform:translateY(-2px);border-color:#3a3a41}
+.btn.pri{border:0;color:#1a0d00;background:linear-gradient(180deg,#ffa03c,#ff7a00);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 12px 28px -10px rgba(255,138,31,.7)}.btn.pri:hover{box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 18px 34px -10px rgba(255,138,31,.85)}.btn.big{padding:15px 28px;font-size:16.5px;border-radius:12px}
+.hero{position:relative;overflow:hidden;padding:84px 0 40px;text-align:center}.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:520px;background:radial-gradient(600px 300px at 50% 0,rgba(255,138,31,.2),transparent 70%);pointer-events:none}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--g2);color:var(--acc2);font-size:13px;font-weight:600}.pill i{width:7px;height:7px;border-radius:50%;background:#34d399;animation:pulse 2s infinite}@keyframes pulse{50%{opacity:.35}}
+h1{margin:22px auto 18px;max-width:900px;font-size:clamp(38px,6vw,68px);line-height:1.04;letter-spacing:-.03em;font-weight:800}h1 em{font-style:normal;color:var(--acc)}
+.lead{max-width:680px;margin:0 auto 30px;color:var(--dim);font-size:19px}.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.bunhero{position:relative;width:150px;margin:0 auto -8px;animation:bob 4.5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px) rotate(-2deg)}}
+.mock{position:relative;margin:56px auto 0;width:min(1080px,100%);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0b0b0c;box-shadow:0 50px 120px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.03) inset;text-align:left;animation:rise 1s var(--ease) both}@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.98)}}
+.mock .bar{display:flex;align-items:center;gap:10px;height:42px;padding:0 14px;border-bottom:1px solid var(--line)}.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#2c2c32}.mock .bar b{font-size:13px}.mock .bar .sp{flex:1}.mock .share{padding:5px 12px;border-radius:7px;background:linear-gradient(180deg,#ffa03c,#ff7a00);color:#1a0d00;font:700 12px Inter,sans-serif}
+.av{display:flex}.av i{width:22px;height:22px;margin-left:-6px;border-radius:50%;border:2px solid #0b0b0c;font:800 10px/18px Inter,sans-serif;text-align:center;color:#1a0d00;font-style:normal}
+.mock .body{display:grid;grid-template-columns:200px 1fr 230px;height:420px}.mock aside{padding:14px;border-right:1px solid var(--line);color:var(--dim);font-size:12px}.mock aside.r{border-right:0;border-left:1px solid var(--line)}.mock aside h6{margin:0 0 10px;color:#fff;font-size:12px}
+.ly{display:flex;gap:8px;align-items:center;height:30px;padding:0 8px;border-radius:7px;color:#cfcfd4}.ly.on{background:rgba(255,138,31,.14);color:#ffcf9e}.ly s{width:12px;height:12px;border-radius:3px;background:var(--acc)}
+.cv{position:relative;background:#0a0a0b;overflow:hidden}.art{position:absolute;left:50%;top:50%;width:420px;height:300px;transform:translate(-50%,-50%);border-radius:6px;background:#fff;box-shadow:0 30px 60px -20px #000;overflow:hidden}
+.blob{position:absolute;border-radius:50%}.cur{position:absolute;display:flex;align-items:flex-start;gap:2px;font:700 11px Inter,sans-serif;color:#1a0d00;animation:wander 9s ease-in-out infinite}.cur svg{width:16px;height:16px}.cur b{padding:2px 7px;border-radius:6px;margin-top:12px}@keyframes wander{0%,100%{transform:translate(0,0)}30%{transform:translate(70px,36px)}60%{transform:translate(-30px,64px)}}
+.pen{position:absolute;inset:0}.dock{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:12px;background:#17171a;border:1px solid #2c2c32}.dock i{width:28px;height:28px;border-radius:8px;background:#222226}.dock i.on{background:rgba(255,138,31,.3)}
+.fld{display:flex;justify-content:space-between;height:26px;margin-bottom:6px;padding:0 8px;border-radius:6px;background:#1a1a1d;line-height:26px}.fld span{color:#fff;font-weight:600}
+section{padding:96px 0}section.alt{background:var(--g1);border-block:1px solid var(--line)}.eyebrow{color:var(--acc);font:700 13px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase}h2{margin:10px 0 14px;font-size:clamp(28px,4vw,44px);line-height:1.1;letter-spacing:-.025em;font-weight:800}.sub{max-width:640px;color:var(--dim);font-size:18px}.center{text-align:center}.center .sub{margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}.card{padding:26px;border:1px solid var(--line);border-radius:var(--r);background:var(--g2);transition:transform .35s var(--spring),border-color .2s,background .2s}.card:hover{transform:translateY(-6px);border-color:rgba(255,138,31,.5);background:var(--g3)}.card .ic{display:grid;place-items:center;width:44px;height:44px;margin-bottom:16px;border-radius:12px;background:rgba(255,138,31,.14);color:var(--acc)}.card svg{width:22px;height:22px}.card h3{margin:0 0 8px;font-size:18px}.card p{margin:0;color:var(--dim);font-size:15px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.steps{counter-reset:s;display:grid;gap:14px;margin-top:28px;padding:0;list-style:none}.steps li{counter-increment:s;display:flex;gap:16px;padding:18px;border:1px solid var(--line);border-radius:var(--r);background:var(--g2)}.steps li::before{content:counter(s);display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#1a0d00;font-weight:800}.steps b{display:block;margin-bottom:2px}.steps span{color:var(--dim);font-size:15px}
+.snapdemo{position:relative;height:340px;border:1px solid var(--line);border-radius:16px;background:var(--g2);overflow:hidden}.snapdemo svg{position:absolute;inset:0;width:100%;height:100%}
+.brandrow{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;padding:36px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,var(--g2),#171108)}.brandrow img{width:190px}
+details{border:1px solid var(--line);border-radius:12px;background:var(--g2);margin-top:10px}summary{cursor:pointer;padding:16px 20px;font-weight:600;list-style:none;display:flex;justify-content:space-between}summary::after{content:"+";color:var(--acc);font-size:20px;line-height:1}details[open] summary::after{content:"−"}details p{margin:0;padding:0 20px 18px;color:var(--dim)}
+footer{padding:56px 0 40px;border-top:1px solid var(--line);background:var(--g1)}.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}.fb img{width:44px;border-radius:11px}.fb b{display:block;margin:10px 0 4px;font-size:18px}.fb p{margin:0 0 6px;color:var(--dim);font-size:14px}.fl h5{margin:0 0 12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}.fl a{display:block;padding:4px 0;color:#cfcfd4;text-decoration:none;font-size:15px}.fl a:hover{color:var(--acc)}.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--dim);font-size:13.5px}.cc0n{color:var(--acc2)!important}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.mock .body{grid-template-columns:1fr}.mock aside{display:none}nav{display:none}.brandrow{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.grid{grid-template-columns:1fr}.hero{padding-top:56px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="#top"><img src="favicon.svg" alt="" width="34" height="34"><span>Pally</span></a>
+<nav><a href="#features">Features</a><a href="#together">Together</a><a href="#pen">Pen</a><a href="#brand">Brand</a><a href="#faq">FAQ</a></nav><div class="sp"></div><a class="btn pri" href="app.html">Open Pally</a></div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <img class="bunhero" src="assets/bun-orange.svg" alt="Bun, the Pally mascot" width="150" height="124">
+  <div><span class="pill"><i></i>Live now: share a link and design together</span></div>
+  <h1>Design together, <em>right in your browser.</em></h1>
+  <p class="lead">Pally is a free design studio. Make posters, social posts, slides and logos, then send a link so friends and teammates can edit with you, live. No sign-up, no install.</p>
+  <div class="cta"><a class="btn pri big" href="app.html">Start designing</a><a class="btn big" href="#together">See how sharing works</a></div>
+  <div class="mock" aria-hidden="true">
+    <div class="bar"><div class="dots"><i></i><i></i><i></i></div><b>Summer poster</b><span class="sp"></span><div class="av"><i style="background:#ff8a1f">B</i><i style="background:#22d3ee">M</i><i style="background:#a78bfa">J</i></div><span class="share">Share</span></div>
+    <div class="body">
+      <aside><h6>Layers</h6><div class="ly on"><s></s>Headline</div><div class="ly"><s style="background:#22d3ee"></s>Sun</div><div class="ly"><s style="background:#a78bfa"></s>Wave path</div><div class="ly"><s style="background:#666"></s>Background</div></aside>
+      <div class="cv"><div class="art"><div class="blob" style="left:-40px;top:150px;width:280px;height:280px;background:#ff8a1f"></div><div class="blob" style="right:30px;top:24px;width:90px;height:90px;background:#ffd166"></div><div style="position:absolute;left:28px;top:34px;font:800 34px/1 Inter,sans-serif;color:#111;letter-spacing:-.03em">Summer<br>Sessions</div>
+        <svg class="pen" viewBox="0 0 420 300"><path d="M0 230C70 190 120 270 200 230S340 200 420 240V300H0Z" fill="#22d3ee" opacity=".9"/><path d="M0 230C70 190 120 270 200 230S340 200 420 240" fill="none" stroke="#ff2d78" stroke-width="2" stroke-dasharray="5 4"/><circle cx="200" cy="230" r="5" fill="#fff" stroke="#ff8a1f" stroke-width="2"/></svg></div>
+        <div class="cur" style="left:30%;top:28%"><svg viewBox="0 0 16 16" fill="#22d3ee" stroke="#fff"><path d="M2 1l11 5-5 1.6L6 13z"/></svg><b style="background:#22d3ee">Maya</b></div>
+        <div class="cur" style="left:62%;top:58%;animation-delay:-4s"><svg viewBox="0 0 16 16" fill="#a78bfa" stroke="#fff"><path d="M2 1l11 5-5 1.6L6 13z"/></svg><b style="background:#a78bfa">Jo</b></div>
+        <div class="dock"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <aside class="r"><h6>Headline</h6><div class="fld">X<span>64</span></div><div class="fld">Y<span>72</span></div><div class="fld">Opacity<span>100%</span></div><div class="fld">Blend<span>normal</span></div><h6 style="margin-top:16px">Fill</h6><div class="fld">Color<span>#111111</span></div></aside>
+    </div>
+  </div>
+</div></div>
+
+<section id="features"><div class="wrap">
+  <div class="center reveal"><div class="eyebrow">Everything you need</div><h2>A calm, powerful studio.</h2><p class="sub">Pally keeps the tools close and the screen quiet. Pick something and the panel on the right shows exactly what you can change.</p></div>
+  <div class="grid">
+    <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3.5 19c.5-3.2 2.8-5 5.5-5s5 1.8 5.5 5M15.5 14.2c2.4-.4 4.6 1 5 4"/></svg></div><h3>Live together</h3><p>Share an edit link or a watch-only link. See everyone's pointer, name and changes as they happen.</p></div>
+    <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l6 6-8 11-5 1 1-5z"/></svg></div><h3>Pen tool with snaps</h3><p>Draw shapes with corner points and smooth curves. Points snap to edges, centers, the grid and each other.</p></div>
+    <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h16"/></svg></div><h3>Auto layout and components</h3><p>Stack things in rows and columns with even gaps. Make a component once and update every copy.</p></div>
+    <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></div><h3>Blend modes and adjustments</h3><p>Sixteen blend modes, live picture adjustments with one-click looks, and shape math: add, subtract, intersect, exclude.</p></div>
+    <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4h16v16H4zM4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/></svg></div><h3>Grid, guides, inspect</h3><p>Grids, center and thirds guides, safe margins, and a Copy CSS button for developers.</p></div>
+    <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></div><h3>Works with Flowbin</h3><p>Send any design to a new Flowbin page for notes, tasks and sharing with your team.</p></div>
+  </div>
+</div></section>
+
+<section id="together" class="alt"><div class="wrap split">
+  <div class="reveal"><div class="eyebrow">Sharing</div><h2>Send a link. Start designing together.</h2><p class="sub">No accounts to set up. A link holds a long random secret, so only people you send it to can open the design.</p>
+  <ol class="steps"><li><div><b>Press Share</b><span>Pally makes a live copy of your design and gives you two links.</span></div></li><li><div><b>Choose who can edit</b><span>The edit link changes the design. The view link only watches, great for clients.</span></div></li><li><div><b>Design at the same time</b><span>Changes arrive element by element, with live pointers and a list of who is here.</span></div></li></ol></div>
+  <div class="reveal"><div class="snapdemo"><svg viewBox="0 0 520 340" aria-hidden="true"><rect x="40" y="50" width="150" height="120" rx="10" fill="#222226" stroke="#34343a"/><rect x="330" y="150" width="150" height="130" rx="10" fill="#222226" stroke="#34343a"/><line x1="115" y1="0" x2="115" y2="340" stroke="#ff2d78" stroke-dasharray="5 4"/><line x1="0" y1="215" x2="520" y2="215" stroke="#ff2d78" stroke-dasharray="5 4"/><path d="M115 170C160 215 260 120 405 215" fill="none" stroke="#ff8a1f" stroke-width="3" stroke-linecap="round"/><rect x="109" y="164" width="12" height="12" rx="2" fill="#fff" stroke="#ff8a1f" stroke-width="2"/><rect x="399" y="209" width="12" height="12" rx="2" fill="#fff" stroke="#ff8a1f" stroke-width="2"/><circle cx="405" cy="215" r="14" fill="none" stroke="#ff2d78" stroke-width="2"/><text x="426" y="204" fill="#ff2d78" font-family="Inter,sans-serif" font-weight="700" font-size="13">Edge + Point</text></svg></div></div>
+</div></section>
+
+<section id="pen"><div class="wrap split">
+  <div class="reveal"><div class="snapdemo" style="height:300px"><svg viewBox="0 0 520 300" aria-hidden="true"><path d="M60 220C110 60 220 60 260 150S400 250 460 90" fill="none" stroke="#ff8a1f" stroke-width="4" stroke-linecap="round"/><g stroke="#4aa3ff"><line x1="60" y1="220" x2="110" y2="110"/><line x1="260" y1="150" x2="300" y2="210"/></g><circle cx="110" cy="110" r="5" fill="#fff" stroke="#4aa3ff"/><circle cx="300" cy="210" r="5" fill="#fff" stroke="#4aa3ff"/><rect x="54" y="214" width="12" height="12" rx="2" fill="#fff" stroke="#ff8a1f" stroke-width="2"/><rect x="254" y="144" width="12" height="12" rx="2" fill="#fff" stroke="#ff8a1f" stroke-width="2"/><rect x="454" y="84" width="12" height="12" rx="2" fill="#fff" stroke="#ff8a1f" stroke-width="2"/></svg></div></div>
+  <div class="reveal"><div class="eyebrow">The Pen tool</div><h2>Draw your own shapes. Precisely.</h2><p class="sub">Press <b>P</b>. Click for a corner, drag for a curve, click the first point to close the shape. Snapping keeps everything lined up, and you can switch it off any time by holding Alt.</p>
+  <ol class="steps"><li><div><b>Snap to the design</b><span>Corners, edges and centers of other things, the page edges and the grid.</span></div></li><li><div><b>Hold Shift for angles</b><span>Lines lock to 0, 45 or 90 degrees.</span></div></li></ol></div>
+</div></section>
+
+<section id="brand" class="alt"><div class="wrap">
+  <div class="brandrow reveal"><img src="assets/bun-orange.svg" alt="Bun, the orange mascot" width="190" height="157"><div><div class="eyebrow">Meet Bun</div><h2 style="margin-top:6px">Bun is the face of Pally.</h2><p class="sub" style="margin:0 0 18px">Bun is a quick-footed orange bunny that keeps you company in the studio. Bun comes in black, white and orange, and the whole Radii Office family (Froggy, Bun and Lib) is free to use.</p><div class="cta" style="justify-content:flex-start"><a class="btn pri" href="https://flowbin.radii-office.com/brand/">Open the brand kit</a><a class="btn" href="https://flowbin.radii-office.com/brand/#mascot">Meet the mascots</a></div><p class="sub cc0n" style="margin:16px 0 0;font-size:14.5px">Bun, Froggy and Lib, the mascots, are licensed under CC0 1.0 (public domain). Use them for anything, no credit needed.</p></div></div>
+</div></section>
+
+<section id="faq"><div class="wrap" style="max-width:820px"><div class="center"><div class="eyebrow">Questions</div><h2>Good to know.</h2></div>
+  <details><summary>Is Pally really free?</summary><p>Yes. Pally is free software released under the Unlicense and CC0. There are no paid tiers.</p></details>
+  <details><summary>Do I need an account to collaborate?</summary><p>No. Press Share and send the link. Anyone with the edit link can change the design, and anyone with the view link can watch. Keep the edit link for people you trust.</p></details>
+  <details><summary>Where is my design stored?</summary><p>Your own designs stay in your browser. When you press Share, a live copy of that design is kept on Radii Office's servers so people can join it.</p></details>
+  <details><summary>How big can a shared design be?</summary><p>Up to 9 MB when you start sharing, and about 24 MB of pictures in total. Smaller pictures make everything faster.</p></details>
+  <details><summary>Can I use Pally on my phone?</summary><p>Yes, for viewing and light edits. The full layout with the side panels is best on a laptop or tablet.</p></details>
+  <details><summary>What formats can I export?</summary><p>PNG (normal and 2x), JPG, PDF with all pages, and the Pally design file so you can keep editing later.</p></details>
+</div></section>
+
+<section style="padding:80px 0"><div class="wrap center reveal"><h2>Ready to make something?</h2><p class="sub" style="margin-bottom:28px">Open Pally and start from a template or a blank page. It takes a few seconds.</p><a class="btn pri big" href="app.html">Open Pally</a></div></section>
+</main>
+
+<footer><div class="wrap"><div class="fgrid">
+  <div class="fb"><img src="favicon.svg" alt="" width="44" height="44"><b>Pally</b><p>A Radii Office product.</p><p class="cc0n">Bun, the Pally mascot (with Froggy and Lib), is licensed under <a href="https://flowbin.radii-office.com/brand/#mascot">CC0</a>.</p></div>
+  <div class="fl"><h5>Product</h5><a href="app.html">Open Pally</a><a href="#features">Features</a><a href="#together">Sharing</a><a href="#pen">Pen tool</a></div>
+  <div class="fl"><h5>Brand</h5><a href="https://flowbin.radii-office.com/brand/">Brand kit</a><a href="https://flowbin.radii-office.com/brand/#mascot">Meet Bun</a><a href="https://flowbin.radii-office.com/brand/#download">Downloads</a></div>
+  <div class="fl"><h5>Radii Office</h5><a href="https://radii-office.com/">All apps</a><a href="https://flowbin.radii-office.com/">Flowbin</a><a href="https://phosphor.radii-office.com/">Phosphor</a></div>
+</div>
+<div class="legal"><span>Pally is free software, released under the Unlicense and CC0. Bun, Froggy and Lib, the mascots, are licensed under CC0 1.0.</span><span>Icons by Vadivam (MIT).</span></div></div></footer>
+<script>
+(function(){var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12}):null;document.querySelectorAll('.reveal').forEach(function(n){io?io.observe(n):n.classList.add('in')})})();
+</script>
+</body>
+</html>

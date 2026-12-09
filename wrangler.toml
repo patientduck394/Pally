@@ -1,0 +1,21 @@
+name = "pally"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+
+# pally.radii-office.com (the radii-office.com site must be in the same Cloudflare account)
+routes = [{ pattern = "pally.radii-office.com", custom_domain = true }]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "404-page"
+run_worker_first = ["/api/*", "/live/*"]
+
+# one live room per shared design: it holds the design and connects everyone who has the link
+[[durable_objects.bindings]]
+name = "ROOM"
+class_name = "Room"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]
