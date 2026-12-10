@@ -32,6 +32,16 @@ export class Room {
       for (const k of Object.keys(put)) await this.state.storage.put(k, put[k]);
       return new Response('ok');
     }
+    if (url.pathname === '/stop' && req.method === 'POST') {
+      if (!(await this.load())) return new Response('Gone', { status: 404 });
+      let b = {}; try { b = await req.json(); } catch (e) { /* no body */ }
+      if (b.key !== this.keys.edit) return new Response('No', { status: 403 });
+      this.broadcast({ t: 'stopped' });
+      for (const w of this.state.getWebSockets()) { try { w.close(1000, 'stopped'); } catch (e) { /* closed */ } }
+      try { await this.state.storage.deleteAlarm(); } catch (e) { /* none */ }
+      await this.state.storage.deleteAll(); this.doc = null; this.imgs = null; this.keys = null; this.dirty.clear(); this.saveT = 0;
+      return new Response('ok');
+    }
     if (req.headers.get('upgrade') === 'websocket') {
       const u = new URL(req.url); const key = u.searchParams.get('k') || '';
       if (!(await this.load())) return new Response('That design does not exist (anymore).', { status: 404 });
@@ -58,6 +68,7 @@ export class Room {
     if (typeof data !== 'string' || data.length > MAX_MSG) return;
     let m; try { m = JSON.parse(data); } catch (e) { return; }
     const a = ws.deserializeAttachment() || {}; if (!(await this.load())) return;
+    if (m.t === 'name') { a.name = String(m.name || 'Guest').replace(/[<>&"]/g, '').slice(0, 24) || 'Guest'; ws.serializeAttachment(a); this.broadcast({ t: 'people', people: this.people() }); return; }
     if (m.t === 'cur') { a.page = m.i | 0; ws.serializeAttachment(a); this.broadcast({ t: 'cur', tab: a.tab, name: a.name, color: a.color, x: +m.x || 0, y: +m.y || 0, i: m.i | 0 }, ws); return; }
     if (m.t === 'sel') { this.broadcast({ t: 'sel', tab: a.tab, color: a.color, i: m.i | 0, ids: Array.isArray(m.ids) ? m.ids.slice(0, 60).map(String) : [] }, ws); return; }
     if (m.t !== 'ops' || a.role !== 'edit' || !Array.isArray(m.ops)) return;

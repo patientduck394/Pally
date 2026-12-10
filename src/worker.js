@@ -28,6 +28,17 @@ export default {
       if (!res.ok) return json({ error: await res.text() }, res.status, req, env);
       return json({ id, edit, view }, 200, req, env);
     }
+    if (url.pathname === '/api/stop') {
+      if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req, env) });
+      if (req.method !== 'POST') return json({ error: 'Use POST.' }, 405, req, env);
+      const o = req.headers.get('origin'); if (!okOrigin(o, env) || req.headers.get('x-requested-with') !== 'pally') return json({ error: 'Not from Pally.' }, 403, req, env);
+      let body; try { body = JSON.parse(await req.text()); } catch (e) { return json({ error: 'That was not right.' }, 400, req, env); }
+      if (!body || !/^[a-f0-9]{16}$/.test(String(body.id)) || !/^[a-f0-9]{32}$/.test(String(body.key))) return json({ error: 'That link is not right.' }, 400, req, env);
+      const res = await env.ROOM.get(env.ROOM.idFromName(body.id)).fetch('https://room/stop', { method: 'POST', body: JSON.stringify({ key: body.key }) });
+      if (res.status === 403) return json({ error: 'Only the edit link can stop sharing.' }, 403, req, env);
+      if (res.status === 404) return json({ ok: true, gone: true }, 200, req, env);
+      return json({ ok: true }, 200, req, env);
+    }
     const m = /^\/live\/([a-f0-9]{16})$/.exec(url.pathname);
     if (m) {
       if (req.headers.get('upgrade') !== 'websocket') return new Response('Expected a WebSocket', { status: 426 });
