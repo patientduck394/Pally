@@ -16,7 +16,7 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,"SF Pro Text",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}img{max-width:100%}.wrap{width:min(1160px,100% - 40px);margin:0 auto}
 header.top{position:sticky;top:0;z-index:20;background:rgba(5,5,5,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;align-items:center;gap:22px;height:64px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.01em}.brand img{width:34px;height:34px;border-radius:9px}
+header.top .wrap{display:flex;align-items:center;gap:22px;height:64px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.01em}.brand img{width:38px;height:auto}
 nav{display:flex;gap:4px;margin-left:12px}nav a{padding:8px 12px;border-radius:8px;color:var(--dim);text-decoration:none;font-size:14.5px;font-weight:500;transition:color .15s,background .15s}nav a:hover{color:#fff;background:var(--g3)}.sp{flex:1}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:4px;border:1px solid var(--line);background:var(--g3);color:#fff;font:600 15px Inter,sans-serif;text-decoration:none;transition:background .15s,border-color .15s}.btn:hover{border-color:#555;background:var(--g3)}
 .btn.pri{border:0;color:#1a0d00;background:var(--acc)}.btn.pri:hover{filter:brightness(1.08)}.btn.big{padding:15px 28px;font-size:16.5px;border-radius:6px}
@@ -40,14 +40,14 @@ section{padding:96px 0}section.alt{background:var(--g1);border-block:1px solid v
 .snapdemo{position:relative;height:340px;border:1px solid var(--line);border-radius:8px;background:var(--g2);overflow:hidden}.snapdemo svg{position:absolute;inset:0;width:100%;height:100%}
 .brandrow{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;padding:36px;border:1px solid var(--line);border-radius:8px;background:var(--g2)}.brandrow img{width:190px}
 details{border:1px solid var(--line);border-radius:6px;background:var(--g2);margin-top:10px}summary{cursor:pointer;padding:16px 20px;font-weight:600;list-style:none;display:flex;justify-content:space-between}summary::after{content:"+";color:var(--acc);font-size:20px;line-height:1}details[open] summary::after{content:"−"}details p{margin:0;padding:0 20px 18px;color:var(--dim)}
-footer{padding:56px 0 40px;border-top:1px solid var(--line);background:var(--g1)}.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}.fb img{width:44px;border-radius:11px}.fb b{display:block;margin:10px 0 4px;font-size:18px}.fb p{margin:0 0 6px;color:var(--dim);font-size:14px}.fl h5{margin:0 0 12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}.fl a{display:block;padding:4px 0;color:#cfcfd4;text-decoration:none;font-size:15px}.fl a:hover{color:var(--acc)}.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--dim);font-size:13.5px}.cc0n{color:var(--acc2)!important}
+footer{padding:56px 0 40px;border-top:1px solid var(--line);background:var(--g1)}.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}.fb img{width:48px;height:auto}.fb b{display:block;margin:10px 0 4px;font-size:18px}.fb p{margin:0 0 6px;color:var(--dim);font-size:14px}.fl h5{margin:0 0 12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}.fl a{display:block;padding:4px 0;color:#cfcfd4;text-decoration:none;font-size:15px}.fl a:hover{color:var(--acc)}.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--dim);font-size:13.5px}.cc0n{color:var(--acc2)!important}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.reveal.in{opacity:1;transform:none}
 @media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.mock .body{grid-template-columns:1fr}.mock aside{display:none}nav{display:none}.brandrow{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.grid{grid-template-columns:1fr}.hero{padding-top:56px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="#top"><img src="favicon.svg" alt="" width="34" height="34"><span>Pally</span></a>
+<header class="top"><div class="wrap"><a class="brand" href="#top"><img src="bun-white.svg" alt="" width="38" height="31"><span>Pally</span></a>
 <nav><a href="#features">Features</a><a href="#together">Together</a><a href="#pen">Pen</a><a href="#brand">Brand</a><a href="#faq">FAQ</a></nav><div class="sp"></div><a class="btn pri" href="app.html">Open Pally</a></div></header>
 
 <main id="top">
@@ -112,7 +112,7 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);background:var(--g1)
 </main>
 
 <footer><div class="wrap"><div class="fgrid">
-  <div class="fb"><img src="favicon.svg" alt="" width="44" height="44"><b>Pally</b><p>A Radii Office product.</p><p class="cc0n">Bun, the Pally mascot (with Froggy and Lib), is licensed under <a href="https://flowbin.radii-office.com/brand/#mascot">CC0</a>.</p></div>
+  <div class="fb"><img src="bun-white.svg" alt="" width="48" height="40"><b>Pally</b><p>A Radii Office product.</p><p class="cc0n">Bun, the Pally mascot (with Froggy and Lib), is licensed under <a href="https://flowbin.radii-office.com/brand/#mascot">CC0</a>.</p></div>
   <div class="fl"><h5>Product</h5><a href="app.html">Open Pally</a><a href="#features">Features</a><a href="#together">Sharing</a><a href="#pen">Pen tool</a></div>
   <div class="fl"><h5>Brand</h5><a href="https://flowbin.radii-office.com/brand/">Brand kit</a><a href="https://flowbin.radii-office.com/brand/#mascot">Meet Bun</a><a href="https://flowbin.radii-office.com/brand/#download">Downloads</a></div>
   <div class="fl"><h5>Radii Office</h5><a href="https://radii-office.com/">All apps</a><a href="https://flowbin.radii-office.com/">Flowbin</a><a href="https://phosphor.radii-office.com/">Phosphor</a></div>
