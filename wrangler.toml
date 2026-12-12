@@ -2,6 +2,9 @@ name = "pally"
 main = "src/worker.js"
 compatibility_date = "2026-11-01"
 
+# draws a design to a picture for Phosphor apps (Cloudflare Browser Run)
+browser = { binding = "BROWSER" }
+
 # pally.radii-office.com (the radii-office.com site must be in the same Cloudflare account)
 routes = [{ pattern = "pally.radii-office.com", custom_domain = true }]
 

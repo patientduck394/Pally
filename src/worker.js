@@ -41,6 +41,22 @@ export default {
     }
     /* Phosphor bots (BotScript) use these two, with a shared secret: read a design from its link, and make a permanent view link for a design a bot made.
        The edit key of a bot's design is thrown away, so nobody can ever stop sharing it: its view link stays for good. */
+    /* a picture of a design, for Phosphor apps: POST { doc, IMG, page } with the shared secret, and the PNG comes back */
+    if (url.pathname === '/api/render' && req.method === 'POST') {
+      const secret = req.headers.get('x-bot-secret') || '';
+      if (!env.BOT_SECRET || secret !== env.BOT_SECRET) return json({ error: 'Not allowed.' }, 403);
+      const text = await req.text(); if (text.length > MAX_BODY) return json({ error: 'That design is too big to draw.' }, 413);
+      let body; try { body = JSON.parse(text); } catch (e) { return json({ error: 'That was not a design.' }, 400); }
+      if (!body || !body.doc || !Array.isArray(body.doc.pages) || !body.doc.pages.length) return json({ error: 'That was not a design.' }, 400);
+      try {
+        const { inBrowser } = await import('./browser.js');
+        const data = await inBrowser(env, (env.PUBLIC_URL || 'https://pally.radii-office.com') + '/render.html', 'window.renderDoc(' + JSON.stringify({ doc: body.doc, IMG: body.IMG || {}, page: body.page || 0, max: 1600 }) + ')');
+        const m = /^data:image\/png;base64,(.+)$/.exec(String(data || ''));
+        if (!m) return json({ error: 'The picture could not be drawn.' }, 502);
+        const bin = Uint8Array.from(atob(m[1]), (c) => c.charCodeAt(0));
+        return new Response(bin, { headers: { 'content-type': 'image/png', 'cache-control': 'no-store' } });
+      } catch (e) { return json({ error: String(e && e.message ? e.message : e) }, 502); }
+    }
     if (url.pathname === '/api/peek' || url.pathname === '/api/bot-new') {
       const secret = req.headers.get('x-bot-secret') || '';
       if (!env.BOT_SECRET || secret !== env.BOT_SECRET) return json({ error: 'Not allowed.' }, 403);
