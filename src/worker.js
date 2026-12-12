@@ -50,7 +50,7 @@ export default {
       if (!body || !body.doc || !Array.isArray(body.doc.pages) || !body.doc.pages.length) return json({ error: 'That was not a design.' }, 400);
       try {
         const { inBrowser } = await import('./browser.js');
-        const data = await inBrowser(env, (env.PUBLIC_URL || 'https://pally.radii-office.com') + '/render.html', 'window.renderDoc(' + JSON.stringify({ doc: body.doc, IMG: body.IMG || {}, page: body.page || 0, max: 1600 }) + ')');
+        const data = await inBrowser(env, (env.PUBLIC_URL || 'https://pally.radii-office.com') + '/render.html', 'window.renderDoc(' + JSON.stringify({ doc: body.doc, IMG: body.IMG || {}, page: body.page || 0, max: Math.max(32, Math.min(1600, Number(body.max) || 1600)) }) + ')');
         const m = /^data:image\/png;base64,(.+)$/.exec(String(data || ''));
         if (!m) return json({ error: 'The picture could not be drawn.' }, 502);
         const bin = Uint8Array.from(atob(m[1]), (c) => c.charCodeAt(0));
