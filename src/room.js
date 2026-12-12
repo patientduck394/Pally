@@ -32,6 +32,12 @@ export class Room {
       for (const k of Object.keys(put)) await this.state.storage.put(k, put[k]);
       return new Response('ok');
     }
+    if (url.pathname === '/peek' && req.method === 'GET') {
+      if (!(await this.load())) return new Response('That design does not exist (anymore).', { status: 404 });
+      const k = url.searchParams.get('k') || '';
+      if (k !== this.keys.view && k !== this.keys.edit) return new Response('That link is not right.', { status: 403 });
+      return new Response(JSON.stringify({ doc: this.doc, IMG: this.imgs }), { headers: { 'content-type': 'application/json' } });
+    }
     if (url.pathname === '/stop' && req.method === 'POST') {
       if (!(await this.load())) return new Response('Gone', { status: 404 });
       let b = {}; try { b = await req.json(); } catch (e) { /* no body */ }
